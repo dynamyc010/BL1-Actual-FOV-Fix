@@ -23,8 +23,10 @@ This mod applies your FOV to your local player controller, suppresses melee FOV 
 3. Copy `fov_fix.sdkmod` into `<game folder>/sdk_mods/`. (You can also copy the `fov_fix/` folder directly there instead.)
 4. Start the game, open **Mods**, enable **FOV Fix**, and set your FOV.
 
-[!WARNING]
-This mod was only tested on the Borderlands 1, not Enhanced. While I do believe it should still work (and marked it as such in the project, so the SDK will still load it), I claim no responsibility for issues caused by it. If the FOV slider that game comes with works for you, keep using that one.
+> [!WARNING]
+> This mod was only tested on the Borderlands 1, not Enhanced. While I do believe it should still work (and marked it as such in the project, so the SDK will still load it), I claim no responsibility for issues caused by it. 
+> 
+> If the FOV slider that game comes with works for you, keep using that one.
 
 ## Project Structure
 

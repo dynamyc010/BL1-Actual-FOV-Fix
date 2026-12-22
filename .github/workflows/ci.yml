@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile check
+        run: python -m compileall -q fov_fix build.py
+
+      - name: Build .sdkmod archive
+        run: python build.py
+
+      - name: Verify archive contents
+        run: |
+          python -c "
+          import sys, zipfile
+          with zipfile.ZipFile('dist/fov_fix.sdkmod') as zf:
+              names = zf.namelist()
+          assert 'fov_fix/__init__.py' in names, names
+          assert 'fov_fix/pyproject.toml' in names, names
+          assert all('__pycache__' not in n and not n.endswith(('.pyc', '.pyo')) for n in names), names
+          print('Archive OK:', names)
+          "
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fov_fix.sdkmod
+          path: dist/fov_fix.sdkmod

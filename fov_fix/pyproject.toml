@@ -1,0 +1,18 @@
+[project]
+name = "actual_fov_fix"
+version = "1.0"
+authors = [{ name = "dynamyc" }]
+description = """\
+Sets a persistent FOV in singleplayer and multiplayer (both host and client) that no longer \
+resets when sprinting, exiting vehicles, meleeing as Lilith/Mordecai, loading levels, \
+respawning or changing class. Sprint, berserk and vehicle afterburner zoom-out still work on \
+top of your FOV. \
+The vanilla 'fov <value>' console command is redirected to this mod and saved, or use 'fovfix <value>'."""
+
+[tool.sdkmod]
+name = "Actual FOV Fix"
+version = "1.0"
+mod_type = "Standard"
+supported_games = ["BL1", "BL1E"]
+coop_support = "ClientSide"
+license = { name = "GPL3", url = "https://choosealicense.com/licenses/gpl-3.0/" }
